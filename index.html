@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5 Prompts de IA que Vendem por Você — Leandro Pinho</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --roxo: #7c3aed;
+      --roxo-claro: #9d5cf6;
+      --roxo-glow: rgba(124, 58, 237, 0.3);
+      --branco: #ffffff;
+      --cinza: #a0a0a0;
+      --verde: #22c55e;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--branco);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px 40px;
+      background: radial-gradient(ellipse at top, rgba(124,58,237,0.2) 0%, transparent 60%);
+    }
+
+    .badge {
+      background: rgba(124,58,237,0.2);
+      border: 1px solid var(--roxo);
+      color: var(--roxo-claro);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 28px;
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 6vw, 52px);
+      font-weight: 800;
+      line-height: 1.15;
+      max-width: 700px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--roxo-claro);
+    }
+
+    .hero .subtitulo {
+      font-size: clamp(15px, 2.5vw, 18px);
+      color: var(--cinza);
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+
+    .form-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .form-hero input {
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      color: var(--branco);
+      font-size: 16px;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    .form-hero input:focus {
+      border-color: var(--roxo);
+    }
+
+    .form-hero input::placeholder {
+      color: var(--cinza);
+    }
+
+    .btn-cta {
+      width: 100%;
+      padding: 18px;
+      background: var(--roxo);
+      color: var(--branco);
+      font-size: 17px;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+      box-shadow: 0 0 24px var(--roxo-glow);
+    }
+
+    .btn-cta:hover {
+      background: var(--roxo-claro);
+      transform: translateY(-2px);
+      box-shadow: 0 0 36px var(--roxo-glow);
+    }
+
+    .btn-cta:active {
+      transform: translateY(0);
+    }
+
+    .privacidade {
+      font-size: 12px;
+      color: var(--cinza);
+      margin-top: 8px;
+    }
+
+    .privacidade span {
+      color: var(--verde);
+      font-weight: 600;
+    }
+
+    /* ========== PROBLEMA ========== */
+    .secao {
+      padding: 80px 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .label-secao {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--roxo-claro);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .secao h2 {
+      font-size: clamp(22px, 4vw, 36px);
+      font-weight: 800;
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+
+    .secao p {
+      color: var(--cinza);
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+
+    .lista-dores {
+      list-style: none;
+      margin-top: 24px;
+    }
+
+    .lista-dores li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: var(--cinza);
+      font-size: 15px;
+    }
+
+    .lista-dores li::before {
+      content: "✗";
+      color: #ef4444;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ========== SOLUÇÃO ========== */
+    .secao-escura {
+      background: var(--bg2);
+      padding: 80px 24px;
+    }
+
+    .secao-escura-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .lista-solucoes {
+      list-style: none;
+      margin-top: 24px;
+    }
+
+    .lista-solucoes li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 15px;
+    }
+
+    .lista-solucoes li::before {
+      content: "✓";
+      color: var(--verde);
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ========== PROMPTS ========== */
+    .prompts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    @media (min-width: 640px) {
+      .prompts-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .prompt-card {
+      background: rgba(124,58,237,0.08);
+      border: 1px solid rgba(124,58,237,0.3);
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .prompt-card:hover {
+      border-color: var(--roxo);
+      transform: translateY(-2px);
+    }
+
+    .prompt-numero {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--roxo-claro);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .prompt-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .prompt-card p {
+      color: var(--cinza);
+      font-size: 14px;
+    }
+
+    .prompt-card-destaque {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(124,58,237,0.05));
+      border: 1px solid var(--roxo);
+    }
+
+    /* ========== CTA FINAL ========== */
+    .cta-final {
+      background: radial-gradient(ellipse at bottom, rgba(124,58,237,0.25) 0%, transparent 60%);
+      padding: 100px 24px;
+      text-align: center;
+    }
+
+    .cta-final h2 {
+      font-size: clamp(24px, 5vw, 42px);
+      font-weight: 800;
+      margin-bottom: 16px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.2;
+    }
+
+    .cta-final p {
+      color: var(--cinza);
+      font-size: 16px;
+      margin-bottom: 36px;
+    }
+
+    .form-cta-final {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .form-cta-final input {
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      color: var(--branco);
+      font-size: 16px;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    .form-cta-final input:focus {
+      border-color: var(--roxo);
+    }
+
+    .form-cta-final input::placeholder {
+      color: var(--cinza);
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      padding: 32px 24px;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    footer p {
+      color: var(--cinza);
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--roxo-claro);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ========== DIVISOR ========== */
+    .divisor {
+      width: 60px;
+      height: 3px;
+      background: var(--roxo);
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="badge">🤖 MÉTODO GRATUITO — ACESSO IMEDIATO</div>
+    <h1>5 Prompts de IA que <span>Vendem por Você</span></h1>
+    <p class="subtitulo">
+      Os prompts exatos que uso para criar conteúdo, responder seguidores e gerar comissões — no automático, sem aparecer na câmera.
+    </p>
+    <form class="form-hero" action="https://linktr.ee/leandrodpinho" method="get" onsubmit="window.location='https://linktr.ee/leandrodpinho'; return false;">
+      <input type="text" placeholder="Seu nome" required>
+      <input type="email" placeholder="Seu melhor e-mail" required>
+      <button type="submit" class="btn-cta">
+        QUERO OS 5 PROMPTS GRÁTIS →
+      </button>
+    </form>
+    <p class="privacidade"><span>🔒 100% gratuito.</span> Sem spam. Cancele quando quiser.</p>
+  </section>
+
+  <!-- ========== PROBLEMA ========== -->
+  <section class="secao">
+    <p class="label-secao">O problema</p>
+    <div class="divisor"></div>
+    <h2>Por que a maioria <em>não</em> consegue ganhar com IA?</h2>
+    <p>Não é falta de ferramenta. Todo mundo tem acesso ao ChatGPT. O problema é outro.</p>
+    <ul class="lista-dores">
+      <li>Usam prompts genéricos e o conteúdo parece robótico</li>
+      <li>Postam sem estratégia e sem gatilho de captura</li>
+      <li>Não têm uma sequência que transforma seguidor em comprador</li>
+      <li>Ficam semanas sem resultado e desistem antes de ver o retorno</li>
+      <li>Não sabem qual produto indicar nem como apresentar sem parecer forçado</li>
+    </ul>
+  </section>
+
+  <!-- ========== SOLUÇÃO ========== -->
+  <div class="secao-escura">
+    <div class="secao-escura-inner">
+      <p class="label-secao">A solução</p>
+      <div class="divisor"></div>
+      <h2>O que você vai receber neste eBook</h2>
+      <p>5 prompts testados e otimizados para o nicho de vendas e renda digital. Não são genéricos — cada um tem um objetivo específico.</p>
+      <ul class="lista-solucoes">
+        <li>Ganchos que param o scroll nos primeiros 2 segundos</li>
+        <li>Legendas completas com storytelling e CTA que converte</li>
+        <li>Scripts prontos de Reels de 30–60 segundos</li>
+        <li>Mensagens automáticas de DM que não soam como robô</li>
+        <li>Follow-up de venda para transformar quem baixou em comprador</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ========== OS 5 PROMPTS ========== -->
+  <section class="secao">
+    <p class="label-secao">O que está dentro</p>
+    <div class="divisor"></div>
+    <h2>Os 5 Prompts que você vai receber</h2>
+    <div class="prompts-grid">
+      <div class="prompt-card">
+        <p class="prompt-numero">Prompt 01</p>
+        <h3>O Gancho Irresistível</h3>
+        <p>Para criar a primeira frase do post que prende a atenção em 2 segundos.</p>
+      </div>
+      <div class="prompt-card">
+        <p class="prompt-numero">Prompt 02</p>
+        <h3>A Legenda que Converte</h3>
+        <p>Transforma qualquer ideia em legenda com storytelling e gatilho de captura.</p>
+      </div>
+      <div class="prompt-card">
+        <p class="prompt-numero">Prompt 03</p>
+        <h3>O Script do Reel</h3>
+        <p>Roteiro completo de 45s com narração, texto na tela e trilha sugerida.</p>
+      </div>
+      <div class="prompt-card">
+        <p class="prompt-numero">Prompt 04</p>
+        <h3>A DM Automática</h3>
+        <p>Mensagem calorosa para enviar no direct quando alguém comenta "IA".</p>
+      </div>
+      <div class="prompt-card prompt-card-destaque">
+        <p class="prompt-numero">Prompt 05 — Bônus</p>
+        <h3>O Follow-up de Venda</h3>
+        <p>O e-mail que converte quem baixou o eBook mas ainda não comprou. É aqui que a maioria perde dinheiro — e você não vai mais.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA FINAL ========== -->
+  <section class="cta-final">
+    <h2>Baixe agora. É <span style="color: var(--roxo-claro);">100% gratuito.</span></h2>
+    <p>Acesso imediato assim que confirmar seu e-mail.</p>
+    <form class="form-cta-final" onsubmit="window.location='https://linktr.ee/leandrodpinho'; return false;">
+      <input type="text" placeholder="Seu nome" required>
+      <input type="email" placeholder="Seu melhor e-mail" required>
+      <button type="submit" class="btn-cta">
+        QUERO OS 5 PROMPTS AGORA →
+      </button>
+    </form>
+    <p style="color: var(--cinza); font-size: 13px; margin-top: 16px;">
+      Já são mais de <strong style="color: var(--branco);">1.200 pessoas</strong> usando esses prompts.
+    </p>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <p>
+      Feito por <a href="https://www.instagram.com/oleandropinho" target="_blank">@oleandropinho</a>
+      &nbsp;|&nbsp;
+      <a href="https://linktr.ee/leandrodpinho" target="_blank">linktr.ee/leandrodpinho</a>
+    </p>
+    <p style="margin-top: 8px;">© 2026 Leandro Pinho. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
